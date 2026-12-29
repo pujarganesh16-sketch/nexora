@@ -1,0 +1,21 @@
+warning: in the working copy of '.github/workflows/quality.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.vscode/settings.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/Dashboard.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/finance/finance-module.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/tasks/persistence.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/tasks/tasks-module.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/workflows/engine.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/workflows/persistence.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/workflows/runtime.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/workflows/workflows-module.tsx', LF will be replaced by CRLF the next time Git touches it
+ .github/workflows/quality.yml                 |   8 [32m+[m[31m-[m
+ .vscode/settings.json                         |   6 [32m+[m
+ src/Dashboard.tsx                             | 927 [32m++++++++++++++[m[31m------------[m
+ src/components/finance/finance-module.tsx     |  23 [32m+[m[31m-[m
+ src/components/tasks/persistence.ts           |  29 [32m+[m[31m-[m
+ src/components/tasks/tasks-module.tsx         |  22 [32m+[m[31m-[m
+ src/components/workflows/engine.ts            |  36 [32m+[m[31m-[m
+ src/components/workflows/persistence.ts       |   5 [32m+[m[31m-[m
+ src/components/workflows/runtime.ts           | 202 [32m+++[m[31m---[m
+ src/components/workflows/workflows-module.tsx | 241 [32m++++[m[31m---[m
+ 10 files changed, 819 insertions(+), 680 deletions(-)

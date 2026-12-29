@@ -1,34 +1,35 @@
-# Nexora — Repository Context and Engineering Rules
+# Nexora — Claude Code Project Guidance
 
-## Project identity
-Nexora is a multi-tenant business operations and AI automation platform. Its intended product areas include Dashboard, Customers, Tasks, Documents, Finance, Workflows, and future AI Assistant, Analytics, Integrations, and Settings capabilities.
+## Role and goal
+Work as a senior software engineer on Nexora, a multi-tenant Business Operations and AI Automation SaaS. Prioritize secure, correct end-to-end user journeys over superficial UI completion. Treat the repository as the source of truth; inspect actual code, tests, migrations and configuration before proposing changes.
 
-## How to work in this repository
-1. Inspect the actual source, Git status, relevant history, tests, and configuration before proposing or making changes.
-2. Treat existing modified and untracked files as intentional user work until proven otherwise. Never discard, overwrite, reset, clean, stash, or mass-format them.
-3. Prefer a complete, scoped implementation pass: trace the user journey, implement, test, review security/accessibility, and report evidence.
-4. Use the smallest relevant change. Avoid unrelated redesigns and broad formatting.
-5. Distinguish verified facts, source-level inference, tool-reported results, and unverified hosted behavior.
-6. Do not claim a test, browser scenario, database check, or deployment succeeded unless it was actually executed and evidence is available.
-7. Keep tenant isolation and authorization server-enforced. Client-side organization filters are not a security boundary.
-8. Preserve offline/local behavior where the product supports it, and never silently merge unscoped local data into a cloud tenant.
-9. Treat review-only SQL, workers, schedules, configuration fragments, and candidate implementations as non-production. Do not promote them into active deployment paths without an explicit approved plan.
-10. Do not deploy, migrate, alter production Supabase resources, change Vault/cron/secrets, or modify hosted infrastructure without explicit authorization.
+## Working rules
+- Preserve existing work, including modified tracked files and useful untracked files. Never run `git reset --hard`, `git clean`, broad `git restore`, force-push, or history rewriting.
+- Do not discard, overwrite, rename or mass-format files merely to make the working tree clean.
+- Do not stage or commit unless the user explicitly authorizes the scoped publication task. No force-push.
+- Never expose `.env.local`, service-role keys, access tokens, database passwords, MCP credentials or other secrets. Do not copy them into reports, prompts, generated files, commits or public repositories.
+- Never deploy migrations or Edge Functions, alter Vault/cron, or make production/Supabase changes without explicit user approval and a reviewed plan.
+- Distinguish source-code evidence from deployed/hosted state. Do not claim a migration, policy, worker or schedule is live unless verified against the correct hosted project.
+- Use PowerShell 5.1-compatible commands when providing Windows PowerShell scripts. Prefer `git --no-pager` to avoid pager problems.
+- Use agents as bounded reviewers, not authorities. Verify material claims against source, diffs and test output.
 
-## Repository safety
-- This repository is public. Never publish credentials, tokens, private keys, real customer data, local databases, or personal documents.
-- Keep `.env.local`, `.env`, `.mcp.json` (until explicitly sanitized), service-role keys, worker secrets, and private credentials out of Git.
-- Scan current files and Git history for secrets before public publication. Ignoring a file today does not remove it from earlier commits.
-- Do not use `git reset --hard`, `git clean`, force-push, or broad restore commands.
-- Do not blindly use `git add -A`. Review exact paths before staging.
-- Preserve Git history and reconcile local and remote histories without force-pushing.
-- Prefer Windows PowerShell 5.1-compatible scripts when providing commands for the maintainer's Windows environment.
+## Product context
+Current modules include Dashboard, Customers, Tasks, Documents, Finance/Invoices and Workflows. The longer-term direction includes AI-assisted email intake, extraction and validation, human approvals, Google Sheets, invoices/reporting, reliable retries/idempotency and auditability. Sensitive actions should require explicit human approval.
 
-## Product quality expectations
-Nexora should be a reliable, polished multi-tenant SaaS product, not a collection of demo screens. Prioritize complete user journeys, correct data ownership, authorization, meaningful loading/empty/error states, accessibility, responsive behavior, recoverable operations, idempotency, and auditability.
+## Engineering workflow
+1. Inspect repository status, relevant files and existing tests before changes.
+2. Understand tenant/organization scoping, authentication, authorization, data lifecycle and failure states.
+3. Make the smallest complete implementation that solves the user-visible workflow.
+4. Add/update focused tests, including tenant isolation, stale async requests, loading/error/empty states and permission boundaries where relevant.
+5. Run appropriate tests, typecheck, lint, formatting checks and build; report commands and actual outcomes.
+6. Review the diff and ensure no secrets, generated artifacts or unrelated changes are included.
+7. Report changed files, test evidence, remaining risks and whether anything was deployed (normally no).
 
-## Agent responsibilities
-Codex, Claude Code, and other coding agents are assistants, not authorities. Their claims must be checked against actual diffs, source, tests, and runtime evidence. For independent reviews, ask for exact file paths/line ranges, severity, reproducible reasoning, test coverage, and limitations. Avoid redundant broad audits.
+## Nexora-specific cautions
+- Dashboard work previously identified potential stale/cross-organization fallback exposure in TasksProvider. Re-evaluate the current implementation before relying on its data.
+- Documents must keep cloud organization-scoped data distinct from browser-local IndexedDB data. Never silently substitute local records when cloud loading fails.
+- Workflow v1 and review-only v2 are separate protocols. Do not mix worker versions or deploy the v2 candidate without PostgreSQL/security/concurrency/rollback validation.
+- The hosted status of workflow migration `202612290001_workflow_automation_engine.sql` was not verified in the available handoff context.
+- Historical audit findings are context, not proof of current source state; verify whether they have since been fixed.
 
-## Current engineering status
-See `docs/engineering/PROJECT-HANDOFF-2026-12-29.md`, `docs/engineering/REPOSITORY-STATE-2026-12-29.md`, and `docs/engineering/BACKEND-AND-WORKFLOW-STATUS.md`. These are context documents compiled from development history and must be reconciled against the current checkout before acting; they are not substitutes for source inspection.
+Read the project handoff documents under `docs/claude-handoff/` before broad architecture changes.
